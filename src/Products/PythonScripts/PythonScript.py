@@ -514,9 +514,9 @@ class PythonScript(Script, Historical, Cacheable):
         # Construct metadata header lines, indented the same as the body.
         m = _first_indent.search(self._body)
         if m:
-            prefix = m.group(0) + '##'
-        else:
             prefix = '##'
+        else:
+            prefix = m.group(0) + '##'
 
         hlines = ['%s %s "%s"' % (prefix, self.meta_type, self.id)]
         mm = sorted(self._metadata_map().items())
