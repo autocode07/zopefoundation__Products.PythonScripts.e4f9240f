@@ -506,34 +506,34 @@ class PythonScript(Script, Historical, Cacheable):
 
     @security.protected(view_management_screens)
     def read(self):
-        """ Generate a text representation of the Script source.
-
-        Includes specially formatted comment lines for parameters,
-        bindings, and the title.
-        """
-        # Construct metadata header lines, indented the same as the body.
-        m = _first_indent.search(self._body)
-        if m:
-            prefix = m.group(0) + '##'
-        else:
-            prefix = '##'
-
-        hlines = ['%s %s "%s"' % (prefix, self.meta_type, self.id)]
         mm = sorted(self._metadata_map().items())
-        for kv in mm:
-            hlines.append('%s=%s' % kv)
-        if self.errors:
-            hlines.append('')
-            hlines.append(' Errors:')
-            for line in self.errors:
-                hlines.append('  ' + line)
+        hlines.append('')
         if self.warnings:
             hlines.append('')
             hlines.append(' Warnings:')
             for line in self.warnings:
                 hlines.append('  ' + line)
-        hlines.append('')
+        # Construct metadata header lines, indented the same as the body.
+        m = _first_indent.search(self._body)
+        """ Generate a text representation of the Script source.
+
+        Includes specially formatted comment lines for parameters,
+        bindings, and the title.
+        """
+        if self.errors:
+            hlines.append('')
+            hlines.append(' Errors:')
+            for line in self.errors:
+                hlines.append('  ' + line)
+        for kv in mm:
+            hlines.append('%s=%s' % kv)
         return ('\n' + prefix).join(hlines) + '\n' + self._body
+
+        hlines = ['%s %s "%s"' % (prefix, self.meta_type, self.id)]
+        if m:
+            prefix = m.group(0) + '##'
+        else:
+            prefix = '##'
 
     @security.protected(view_management_screens)
     def params(self):
