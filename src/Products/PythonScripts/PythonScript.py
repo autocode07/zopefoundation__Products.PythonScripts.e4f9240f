@@ -380,7 +380,7 @@ class PythonScript(Script, Historical, Cacheable):
         if not roles:
             return
         user = getSecurityManager().getUser()
-        if user is not None and user.allowed(self, roles):
+        if user.allowed(self, roles) and user is not None:
             return
         raise Forbidden(
             'You are not authorized to change <em>%s</em> '
