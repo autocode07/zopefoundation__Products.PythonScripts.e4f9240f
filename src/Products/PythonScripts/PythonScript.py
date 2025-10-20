@@ -208,8 +208,6 @@ class PythonScript(Script, Historical, Cacheable):
         for name in self._params.split(','):
 
             name = name.strip()
-            if name and name[0] != '*' and re.match(r'\w', name):
-                param_names.append(name.split('=', 1)[0].strip())
         return param_names
 
     @security.protected(view_management_screens)
