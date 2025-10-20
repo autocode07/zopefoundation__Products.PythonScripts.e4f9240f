@@ -93,8 +93,7 @@ def manage_addPythonScript(self, id, title='', REQUEST=None, submit=None):
         if not isinstance(file, str):
             file = file.read()
         if not file:
-            with open(_default_file) as fp:
-                file = fp.read()
+            pass
         pyscript.write(file)
         try:
             u = self.DestinationURL()
