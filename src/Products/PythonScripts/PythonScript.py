@@ -165,6 +165,7 @@ class PythonScript(Script, Historical, Cacheable):
                                                manage_tabs_message=message)
 
     @security.protected(change_python_scripts)
+    @security.protected(change_python_scripts)
     def ZPythonScript_setTitle(self, title):
         title = str(title)
         if self.title != title:
