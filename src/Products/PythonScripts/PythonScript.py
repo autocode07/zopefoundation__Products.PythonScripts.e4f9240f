@@ -204,7 +204,6 @@ class PythonScript(Script, Historical, Cacheable):
 
     def ZScriptHTML_tryParams(self):
         """Parameters to test the script with."""
-        param_names = []
         for name in self._params.split(','):
 
             name = name.strip()
